@@ -1,0 +1,158 @@
+{
+  "buildManifest": {
+    "serverBundles": {
+      "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0": {
+        "id": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+        "file": "build/server/nodejs_eyJydW50aW1lIjoibm9kZWpzIn0/index.js",
+        "config": {
+          "runtime": "nodejs"
+        }
+      }
+    },
+    "routeIdToServerBundleId": {
+      "root": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/home": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/cart": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/product": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0",
+      "routes/login": "nodejs_eyJydW50aW1lIjoibm9kZWpzIn0"
+    },
+    "routes": {
+      "root": {
+        "id": "root",
+        "file": "app/root.tsx",
+        "path": "",
+        "config": {
+          "runtime": "nodejs"
+        }
+      },
+      "layout/storefront-layout": {
+        "id": "layout/storefront-layout",
+        "parentId": "root",
+        "file": "app/layout/storefront-layout.tsx",
+        "config": {}
+      },
+      "routes/home": {
+        "id": "routes/home",
+        "parentId": "layout/storefront-layout",
+        "file": "app/routes/home.tsx",
+        "index": true,
+        "config": {}
+      },
+      "routes/cart": {
+        "id": "routes/cart",
+        "parentId": "layout/storefront-layout",
+        "file": "app/routes/cart.tsx",
+        "path": "cart",
+        "config": {}
+      },
+      "routes/product": {
+        "id": "routes/product",
+        "parentId": "layout/storefront-layout",
+        "file": "app/routes/product.tsx",
+        "path": "products/:productId",
+        "config": {}
+      },
+      "routes/login": {
+        "id": "routes/login",
+        "parentId": "root",
+        "file": "app/routes/login.tsx",
+        "path": "login",
+        "config": {}
+      }
+    }
+  },
+  "reactRouterConfig": {
+    "appDirectory": "C:/Users/nicol/OneDrive/Documente/GitHub/webshop/apps/shop/app",
+    "basename": "/",
+    "buildDirectory": "C:/Users/nicol/OneDrive/Documente/GitHub/webshop/apps/shop/build",
+    "future": {
+      "unstable_optimizeDeps": false,
+      "v8_passThroughRequests": false,
+      "v8_trailingSlashAwareDataRequests": false,
+      "unstable_previewServerPrerendering": false,
+      "v8_middleware": false,
+      "v8_splitRouteModules": false,
+      "v8_viteEnvironmentApi": false
+    },
+    "routes": {
+      "root": {
+        "id": "root",
+        "file": "root.tsx",
+        "path": ""
+      },
+      "layout/storefront-layout": {
+        "id": "layout/storefront-layout",
+        "parentId": "root",
+        "file": "./layout/storefront-layout.tsx"
+      },
+      "routes/home": {
+        "id": "routes/home",
+        "parentId": "layout/storefront-layout",
+        "file": "routes/home.tsx",
+        "index": true
+      },
+      "routes/cart": {
+        "id": "routes/cart",
+        "parentId": "layout/storefront-layout",
+        "file": "routes/cart.tsx",
+        "path": "cart"
+      },
+      "routes/product": {
+        "id": "routes/product",
+        "parentId": "layout/storefront-layout",
+        "file": "routes/product.tsx",
+        "path": "products/:productId"
+      },
+      "routes/login": {
+        "id": "routes/login",
+        "parentId": "root",
+        "file": "routes/login.tsx",
+        "path": "login"
+      }
+    },
+    "routeDiscovery": {
+      "mode": "lazy",
+      "manifestPath": "/__manifest"
+    },
+    "serverBuildFile": "index.js",
+    "serverModuleFormat": "esm",
+    "ssr": true,
+    "subResourceIntegrity": false,
+    "allowedActionOrigins": false,
+    "unstable_routeConfig": [
+      {
+        "id": "root",
+        "path": "",
+        "file": "root.tsx",
+        "children": [
+          {
+            "file": "./layout/storefront-layout.tsx",
+            "children": [
+              {
+                "file": "routes/home.tsx",
+                "index": true
+              },
+              {
+                "file": "routes/cart.tsx",
+                "path": "cart"
+              },
+              {
+                "file": "routes/product.tsx",
+                "path": "products/:productId"
+              }
+            ]
+          },
+          {
+            "file": "routes/login.tsx",
+            "path": "login"
+          }
+        ]
+      }
+    ]
+  },
+  "viteConfig": {
+    "build": {
+      "assetsDir": "assets"
+    }
+  }
+}
