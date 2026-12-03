@@ -2,6 +2,7 @@
 import type { Product } from "../services/products.server";
 import { Link } from "react-router";
 import { useCart } from "../context/cartContext";
+import { useEffect, useRef, useState } from "react";
 
 
 interface ProductCardProps {
@@ -11,6 +12,35 @@ interface ProductCardProps {
 
 export function ProductCard({ product, isAuthenticated }: ProductCardProps) {
   const { addItem } = useCart();
+  const [wasAdded, setWasAdded] = useState(false);
+  const feedbackTimeout = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimeout.current !== null) {
+        window.clearTimeout(feedbackTimeout.current);
+      }
+    };
+  }, []);
+
+  function handleAddToCart() {
+    addItem({
+      productId: product.id,
+      title: product.title,
+      price: product.price,
+      thumbnail: product.thumbnail,
+    });
+    setWasAdded(true);
+
+    if (feedbackTimeout.current !== null) {
+      window.clearTimeout(feedbackTimeout.current);
+    }
+
+    feedbackTimeout.current = window.setTimeout(() => {
+      setWasAdded(false);
+      feedbackTimeout.current = null;
+    }, 1000);
+  }
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:shadow-md">
@@ -63,18 +93,12 @@ export function ProductCard({ product, isAuthenticated }: ProductCardProps) {
           {isAuthenticated && (
             <button
               type="button"
-               onClick={() =>
-    addItem({
-      productId: product.id,
-      title: product.title,
-      price: product.price,
-      thumbnail: product.thumbnail,
-    })
-  }
+              onClick={handleAddToCart}
               disabled={product.stock === 0}
-              className="relative z-20 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
+              aria-live="polite"
+              className="relative z-20 inline-flex min-w-32 justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Add to cart
+              {wasAdded ? "Added to cart" : "Add to cart"}
             </button>
           )}
           {!isAuthenticated && product.stock > 0 && (

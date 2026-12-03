@@ -1,5 +1,4 @@
-
-import { Form, type LoaderFunctionArgs } from "react-router";
+import { useFetcher, type LoaderFunctionArgs } from "react-router";
 import { ProductCard } from "../components/ProductCard";
 import { getProducts } from "../services/products.server";
 import { getUser } from "../services/session.server";
@@ -10,12 +9,16 @@ const MAX_PAGES = 10;
 export async function loader({ request }: LoaderFunctionArgs) {
   const searchParams = new URL(request.url).searchParams;
   const requestedPage = Number(searchParams.get("page"));
+
   const page =
     Number.isSafeInteger(requestedPage) && requestedPage > 0
       ? Math.min(requestedPage, MAX_PAGES)
       : 1;
-  const data = await getProducts(PAGE_SIZE * page, 0);
-  const user = await getUser(request);
+
+  const [data, user] = await Promise.all([
+    getProducts(PAGE_SIZE * page, 0),
+    getUser(request),
+  ]);
 
   return {
     products: data.products,
@@ -25,8 +28,19 @@ export async function loader({ request }: LoaderFunctionArgs) {
   };
 }
 
-export default function Home({ loaderData }: { loaderData: Awaited<ReturnType<typeof loader>> }) {
-  const { products, total, page, isAuthenticated } = loaderData;
+export default function Home({
+  loaderData,
+}: {
+  loaderData: Awaited<ReturnType<typeof loader>>;
+}) {
+  const fetcher = useFetcher<typeof loader>();
+
+  const currentData = fetcher.data ?? loaderData;
+
+  const { products, total, page, isAuthenticated } = currentData;
+
+  const isLoadingMore = fetcher.state !== "idle";
+  const hasMoreProducts = products.length < total && page < MAX_PAGES;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -52,16 +66,26 @@ export default function Home({ loaderData }: { loaderData: Awaited<ReturnType<ty
         Showing {products.length} of {total} products
       </p>
 
-      {page < MAX_PAGES && products.length < total && (
-        <Form method="get" action="/" preventScrollReset className="mt-8 flex justify-center">
+      {hasMoreProducts && (
+        <fetcher.Form method="get" className="mt-8 flex justify-center">
           <input type="hidden" name="page" value={page + 1} />
+
           <button
             type="submit"
-            className="rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20"
+            disabled={isLoadingMore}
+            aria-busy={isLoadingMore}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-hover focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-wait disabled:opacity-70"
           >
-            Show more products
+            {isLoadingMore && (
+              <span
+                aria-hidden="true"
+                className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+              />
+            )}
+
+            {isLoadingMore ? "Loading products..." : "Show more products"}
           </button>
-        </Form>
+        </fetcher.Form>
       )}
     </main>
   );
