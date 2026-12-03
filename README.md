@@ -1,5 +1,7 @@
 # Webshop
 
+**Deployed app:** [webshop-th51.vercel.app/cart](https://webshop-th51.vercel.app/cart)
+
 A responsive webshop built with React, React Router 7, TypeScript, Tailwind CSS, and Nx. Product data and authentication are provided by [DummyJSON](https://dummyjson.com/).
 
 > This README documents the Shop app in `apps/shop`.
