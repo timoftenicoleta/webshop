@@ -7,6 +7,7 @@ import {
   type MetaFunction, 
   type LinksFunction
 } from "react-router";
+import { CartProvider } from "./context/cartContext";
 
 import stylesheet from "../styles.css?url";
 
@@ -47,5 +48,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-    return <Outlet />;
+     return (
+    <CartProvider>
+      <Outlet />
+    </CartProvider>
+  );
 }
