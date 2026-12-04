@@ -34,7 +34,7 @@ A responsive webshop built with React, React Router 7, TypeScript, Tailwind CSS,
 3. Start the application from root:
 
    ```bash
-   npx nx serve shop
+   npx nx dev shop
    ```
 
 4. Open the local URL displayed in the terminal.

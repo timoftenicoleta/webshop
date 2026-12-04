@@ -1,4 +1,4 @@
-import { useFetcher, type LoaderFunctionArgs } from "react-router";
+import { Form, useNavigation, type LoaderFunctionArgs } from "react-router";
 import { ProductCard } from "../components/ProductCard";
 import { getProducts } from "../services/products.server";
 import { getUser } from "../services/session.server";
@@ -33,13 +33,9 @@ export default function Home({
 }: {
   loaderData: Awaited<ReturnType<typeof loader>>;
 }) {
-  const fetcher = useFetcher<typeof loader>();
-
-  const currentData = fetcher.data ?? loaderData;
-
-  const { products, total, page, isAuthenticated } = currentData;
-
-  const isLoadingMore = fetcher.state !== "idle";
+  const { products, total, page, isAuthenticated } = loaderData;
+  const navigation = useNavigation();
+  const isLoadingMore = navigation.state !== "idle";
   const hasMoreProducts = products.length < total && page < MAX_PAGES;
 
   return (
@@ -62,12 +58,12 @@ export default function Home({
         ))}
       </div>
 
-      <p className="mt-6 text-sm text-muted">
-        Showing {products.length} of {total} products
-      </p>
-
       {hasMoreProducts && (
-        <fetcher.Form method="get" className="mt-8 flex justify-center">
+        <Form
+          method="get"
+          preventScrollReset
+          className="mt-8 flex justify-center"
+        >
           <input type="hidden" name="page" value={page + 1} />
 
           <button
@@ -85,7 +81,7 @@ export default function Home({
 
             {isLoadingMore ? "Loading products..." : "Show more products"}
           </button>
-        </fetcher.Form>
+        </Form>
       )}
     </main>
   );
